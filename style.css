@@ -1,0 +1,670 @@
+/* Genel Sıfırlama ve Akıcı Kaydırma */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Sayfa içi kayma efekti */
+}
+
+body {
+    background-color: #08080a;
+    color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Sabit Header (Sol üstteki logo alanı) */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 8%;
+    z-index: 99;
+    pointer-events: none;
+}
+
+.mini-logo-zone {
+    width: 150px;
+}
+
+.mini-logo {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.4s ease;
+    display: inline-block;
+}
+
+.mini-logo.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Dinamik Baloncuk Arka Planı */
+.bubbles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -50px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 80%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: inherit; }
+    90% { opacity: inherit; }
+    100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* Ana Giriş Ekranı (Hero) */
+.hero-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+    padding: 0 20px;
+}
+
+/* Ortadaki Neon Beyaz Yuvarlak */
+.neon-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 70%);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.3);
+    animation: pulse 4s infinite alternate;
+}
+
+/* Sade Fontlu Orijinal Logo */
+.neon-logo {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    position: relative;
+    cursor: pointer;
+    padding: 0 10px;
+}
+
+.neon-logo::before,
+.neon-logo::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    background-color: #ffffff;
+    width: 0;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 0 8px #ffffff, 0 0 15px rgba(255, 255, 255, 0.8);
+}
+.neon-logo::before { right: 100%; }
+.neon-logo::after { left: 100%; }
+.neon-logo:hover::before, .neon-logo:hover::after { width: 60px; opacity: 1; }
+
+/* Menü Tasarımı */
+.sub-navbar {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.sub-navbar a {
+    color: #62626a;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.sub-navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+.sub-navbar a:hover { color: #ffffff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.6); }
+.sub-navbar a:hover::after { width: 100%; }
+
+/* Ana Sayfadaki Slogan Metni */
+.hero-description {
+    color: #92929a;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+    text-align: center;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+/* Sosyal Medya */
+.social-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.social-btn {
+    color: #8a8a93;
+    font-size: 28px;
+    transition: all 0.3s ease;
+}
+.social-btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.1);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+
+/* ALT SAYFA BÖLÜMLERİ (Aşağı kayınca açılan yerler) */
+.content-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px;
+    z-index: 2;
+    position: relative;
+}
+
+.section-card {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 50px;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.section-card h2 {
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.section-card .description {
+    color: #92929a;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* Yazı İçi Link */
+.inline-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.inline-link:hover {
+    text-shadow: 0 0 8px #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.2); }
+    100% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), inset 0 0 25px rgba(255, 255, 255, 0.4); }
+}
+
+/* Projeler Bölümü Grid ve Kart Yapısı (Yeni) */
+.project-main-card {
+    max-width: 850px; /* İki projenin rahat sığması için kartı biraz genişlettik */
+}
+
+.projects-grid {
+    display: flex;
+    gap: 30px; /* Kutuların arasındaki boşluk */
+    justify-content: center;
+    align-items: stretch;
+    margin-top: 20px;
+    flex-wrap: wrap; /* Ekran küçüldüğünde alt alta pürüzsüzce insinler diye */
+}
+
+.project-box {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 35px 25px;
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Dünya İkonu Alanı */
+.project-icon {
+    font-size: 40px;
+    color: #8a8a93;
+    margin-bottom: 20px;
+    transition: all 0.4s ease;
+}
+
+.project-box h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.project-box p {
+    color: #92929a;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* Proje Kutularının Üstüne Gelince (Hover) Neon Parlama Efekti */
+.project-box:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-8px); /* Hafifçe yukarı yükselme efekti */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 
+                0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.project-box:hover .project-icon {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: scale(1.1); /* İkonun hafifçe büyümesi */
+}
+
+/* Deneyim Bölümü Zaman Tüneli (Timeline) Yapısı */
+.timeline-main-card {
+    max-width: 750px;
+    text-align: left; /* Zaman tüneli yazıları sola yatık daha şık durur */
+}
+
+.timeline-main-card h2 {
+    text-align: center; /* Sadece başlık ortada kalsın */
+    margin-bottom: 40px;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px; /* Çizgi için soldan boşluk */
+}
+
+/* Ortadan inen dikey neon çizgi */
+.timeline-line {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 2px;
+    height: 90%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Her bir deneyim maddesi */
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Çizgi üzerindeki parlayan noktalar */
+.timeline-dot {
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background-color: #08080a;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffffff;
+    z-index: 3;
+    transition: all 0.3s ease;
+}
+
+/* İçerik Kutusu */
+.timeline-content {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 20px 25px;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+}
+
+.timeline-date {
+    display: inline-block;
+    font-size: 13px;
+    color: #62626a;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.timeline-content h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.timeline-content p {
+    color: #92929a;
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+/* Fareyle üzerine gelindiğinde parlama efekti */
+.timeline-item:hover .timeline-content {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transform: translateX(5px); /* Hafif sağa kayma hareketi */
+}
+
+.timeline-item:hover .timeline-dot {
+    background-color: #ffffff;
+    transform: scale(1.3);
+    box-shadow: 0 0 15px #ffffff, 0 0 25px rgba(255, 255, 255, 0.6);
+}
+
+/* İletişim Bölümü Tasarımı */
+.contact-main-card {
+    max-width: 600px;
+}
+
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* E-posta Link Kutusu */
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px 30px;
+    border-radius: 30px; /* Yuvarlatılmış şık buton tasarımı */
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+}
+
+/* Zarf İkonu */
+.contact-icon {
+    font-size: 22px;
+    color: #8a8a93;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+
+/* Mail Adresi Yazısı */
+.contact-email {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #92929a;
+    transition: all 0.4s ease;
+}
+
+/* Üzerine Gelince (Hover) Efektleri */
+.contact-link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 
+                0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.contact-link:hover .contact-icon {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+.contact-link:hover .contact-email {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Footer Alt Alan Tasarımı */
+.main-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 40px 20px;
+    z-index: 2;
+    position: relative;
+    background: linear-gradient(to top, #050507, transparent);
+}
+
+/* Anasayfaya Git Butonu */
+.back-to-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #62626a;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    margin-bottom: 30px;
+}
+
+.back-to-top i {
+    font-size: 16px;
+    transition: transform 0.4s ease;
+}
+
+/* Butonun Üzerine Gelince (Hover) Parlama Efekti */
+.back-to-top:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.back-to-top:hover i {
+    transform: translateY(-5px); /* Ok işareti hafifçe yukarı oynar */
+    text-shadow: 0 0 10px #ffffff;
+}
+
+/* Tasarımcı Telif Yazısı */
+.footer-credits {
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    padding-top: 20px;
+}
+
+.footer-credits p {
+    font-size: 13px;
+    color: #424248;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   RESPONSIVE TASARIM (Mobil ve Tablet Uyumu)
+   ========================================================================== */
+
+/* Tabletler ve Küçük Ekranlar İçin (Maksimum 768px) */
+@media screen and (max-width: 768px) {
+    /* Sol üstteki sabit logonun mesafesini daraltıyoruz */
+    .main-header {
+        padding: 20px 5%;
+    }
+    
+    .mini-logo {
+        font-size: 18px;
+    }
+
+    /* Ortadaki yuvarlak mobilde devasa kalıp taşmasın diye küçültüyoruz */
+    .neon-circle {
+        width: 250px;
+        height: 250px;
+        margin-bottom: 25px;
+    }
+
+    .neon-logo {
+        font-size: 36px;
+    }
+
+    /* Menü butonlarını mobilde dikey veya daha derli toplu yapıyoruz */
+    .sub-navbar {
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .sub-navbar a {
+        font-size: 14px;
+    }
+
+    /* Ana sayfadaki slogan metninin fontunu mobilde çıt pıt yapıyoruz */
+    .hero-description {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    /* Kartların iç boşluklarını (padding) mobilde daraltıyoruz ki ekrana sığsın */
+    .section-card {
+        padding: 30px 20px;
+        margin: 0 10px;
+    }
+
+    .section-card h2 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    /* Projeler mobilde yan yana sığmayacağı için alt alta pürüzsüzce diziliyor */
+    .projects-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .project-box {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    /* Deneyim (Zaman Tüneli) çizgisini ve yazılarını mobilde esnetiyoruz */
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-line {
+        left: 3px;
+    }
+
+    .timeline-dot {
+        left: -21px;
+        top: 8px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .timeline-content {
+        padding: 15px;
+    }
+
+    .timeline-content h3 {
+        font-size: 16px;
+    }
+
+    .timeline-content p {
+        font-size: 13px;
+    }
+}
+
+/* Çok Küçük Telefonlar İçin (Maksimum 480px) */
+@media screen and (max-width: 480px) {
+    .sub-navbar {
+        flex-wrap: wrap; /* Butonlar çok sıkışırsa alt satıra geçebilsin */
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .sub-navbar a {
+        font-size: 13px;
+    }
+
+    .social-container {
+        gap: 20px;
+    }
+
+    .social-btn {
+        font-size: 24px;
+    }
+    
+    .contact-link {
+        padding: 12px 20px;
+        width: 100%; /* Mail butonu telefonda tam genişlik kaplasın */
+        justify-content: center;
+    }
+    
+    .contact-email {
+        font-size: 14px;
+    }
+}

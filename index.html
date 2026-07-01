@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iChywvy | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Baloncuk Arka Planı -->
+    <div class="bubbles-container" id="bubblesContainer"></div>
+
+    <!-- Sabit Üst Alan (Aşağı kayınca sol üstte belirecek logo için) -->
+    <header class="main-header">
+        <div class="mini-logo-zone">
+            <span class="mini-logo">iChywvy</span>
+        </div>
+    </header>
+
+    <!-- ANA SAYFA (Giriş Ekranı) -->
+    <main class="hero-container" id="anasayfa">
+        <!-- Ortadaki Neon Beyaz Yuvarlak -->
+        <div class="neon-circle">
+            <h1 class="neon-logo">iChywvy</h1>
+        </div>
+
+        <!-- Menü / Navigasyon -->
+        <nav class="sub-navbar">
+            <a href="#hakkimda" class="nav-item">Hakkımda</a>
+            <a href="#projeler" class="nav-item">Projeler</a>
+            <a href="#deneyim" class="nav-item">Deneyim</a>
+            <a href="#iletisim" class="nav-item">İletişim</a>
+        </nav>
+
+        <!-- Slogan Alt Metni -->
+        <p class="hero-description">
+            Web Geliştirici & Tasarımcı. Yaratıcı projeler, dijital çözümler ve özgün kullanıcı deneyimleri üzerine odaklanıyorum.
+        </p>
+
+        <!-- Sosyal Medya Butonları -->
+        <div class="social-container">
+            <a href="https://www.youtube.com/@iChywvy" target="_blank" rel="noopener noreferrer" class="social-btn youtube" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            
+            <a href="https://www.tiktok.com/@ichywvy1" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            
+            <a href="https://www.instagram.com/ichywvyy/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- HAKKIMDA BÖLÜMÜ (Butona basınca pürüzsüzce buraya kayacak) -->
+    <section id="hakkimda" class="content-section">
+        <div class="section-card">
+            <h2>Hakkımda</h2>
+            <p class="description">
+                Hakkımda: Selam Millet Ben Metin. Yaklaşık 2019 yılından beri minecraft oynuyorum, Yazılım İşinde ise henüz yeniyim. Yaklaşık 1 Yıl Önce Başladım Bazı Güzel Tasarımlarım Oldu Tasarımlarıma Bakmak İçin <a href="#projeler" class="inline-link">Projeler Kısmına</a> gidebilirsiniz.
+            </p>
+        </div>
+    </section>
+
+    <!-- PROJELER BÖLÜMÜ -->
+<section id="projeler" class="content-section">
+        <div class="section-card project-main-card">
+            <h2>Projeler</h2>
+            
+            <div class="projects-grid">
+                <a href="https://metinsdev.github.io/craftrise/" class="project-box" title="Projeyi Aç">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3>Proje 1</h3>
+                    <p>Craftrise Kendi Yaptığım Site</p>
+                </a>
+
+                <a href="https://metinsdev.github.io/villas/" class="project-box" title="Projeyi Aç">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3>Proje 2</h3>
+                    <p>Villa Sitesi Tasarımı</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DENEYİM BÖLÜMÜ (Yeni) -->
+    <section id="deneyim" class="content-section">
+        <div class="section-card timeline-main-card">
+            <h2>Deneyim</h2>
+            
+            <div class="timeline">
+                <!-- Çizgi hattı -->
+                <div class="timeline-line"></div>
+
+                <!-- 1. Deneyim: Web Geliştirme -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025 - Günümüz</span>
+                        <h3>Web Geliştirici & Tasarımcı</h3>
+                        <p>Yaklaşık 1 yıldır HTML, CSS ve JavaScript teknolojileri üzerine yoğunlaşarak modern, animasyonlu arayüz tasarımları ve kişisel web projeleri geliştiriyorum.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Deneyim: Minecraft Geçmişi -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2019 - Günümüz</span>
+                        <h3>Minecraft İçerik & Sunucu Deneyimi</h3>
+                        <p>Uzun yıllardır Minecraft dünyasında aktif olarak yer alıyor; skin editörlüğü, doku paketleri ve oyun mekanikleri gibi özelleştirme projeleri üretiyorum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İLETİŞİM BÖLÜMÜ (Yeni) -->
+    <section id="iletisim" class="content-section">
+        <div class="section-card contact-main-card">
+            <h2>İletişim</h2>
+            <div class="contact-container">
+                <p class="description">İletişim için bana e-posta üzerinden ulaşabilirsiniz:</p>
+                
+                <a href="mailto:metinsdev@gmail.com" class="contact-link" title="E-posta Gönder">
+                    <div class="contact-icon">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <span class="contact-email">metinsdev@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / ALT BİLGİ (Yeni) -->
+    <footer class="main-footer">
+        <!-- Anasayfaya pürüzsüzce çıkaran buton -->
+        <a href="#anasayfa" class="back-to-top" title="Anasayfaya Git">
+            <i class="fa-solid fa-chevron-up"></i>
+            <span>Anasayfaya Git</span>
+        </a>
+        
+        <!-- Senin İmzan -->
+        <div class="footer-credits">
+            <p>iChywvy tarafından tasarlandı</p>
+        </div>
+    </footer>
+
+    <script>
+        const container = document.getElementById('bubblesContainer');
+        const bubbleCount = 25;
+
+        for (let i = 0; i < bubbleCount; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 17 + 8;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.animationDuration = `${Math.random() * 12 + 8}s`;
+            bubble.style.animationDelay = `${Math.random() * 8}s`;
+            bubble.style.opacity = Math.random() * 0.15 + 0.05;
+            container.appendChild(bubble);
+        }
+
+        // Sayfa kaydıkça sol üstteki logoyu kontrol eden kod
+        const miniLogo = document.querySelector('.mini-logo');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                miniLogo.classList.add('show');
+            } else {
+                miniLogo.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
